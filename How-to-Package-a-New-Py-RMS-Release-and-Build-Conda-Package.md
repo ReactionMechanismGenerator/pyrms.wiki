@@ -1,0 +1,11 @@
+- Change the version number in [`setup.py`](https://github.com/ReactionMechanismGenerator/pyrms/blob/main/setup.py#L8)
+- Create a GitHub [release](https://github.com/ReactionMechanismGenerator/pyrms/releases) with matching version number
+- git clone [conda-receipe](https://github.com/ReactionMechanismGenerator/conda-recipes/) repository
+- Modify the version number for pyrms [here](https://github.com/ReactionMechanismGenerator/conda-recipes/blob/rmg-deps/pyrms/meta.yaml#L1) and [here](https://github.com/ReactionMechanismGenerator/conda-recipes/blob/rmg-deps/pyrms/meta.yaml#L9)
+- Navigate to the local `conda-receipe` folder
+- To build pyrms with rmg dependencies for standalone pyrms use, run `conda build pyrms -c rmg -c conda-forge`
+- To build pyrms without rmg dependencies for RMG instllation, modify the build string [here](https://github.com/ReactionMechanismGenerator/conda-recipes/blob/rmg-deps/pyrms/meta.yaml#L14) and remove rmg dependency by removing [this](https://github.com/ReactionMechanismGenerator/conda-recipes/blob/rmg-deps/pyrms/meta.yaml#L25), and run `conda build pyrms -c rmg`
+- Convert the built package to other operating system with `conda convert <path to built package> -p <desired operating system>`
+- Converted packages appear in the same directory in different folders
+- Update the packages to Anaconda with `anaconda upload <path to built package>`
+- Copy to RMG or pyrms channel with `anaconda copy <your channel>/pyrms/<version number>/<operating system>/pyrms-<version number>-no_rmg_dep.tar.bz2 --to-owner RMG` and `anaconda copy <your channel>/pyrms/<version number>/<operating system>/pyrms-<version number>-rmg_1.tar.bz2 --to-owner pyrms`
